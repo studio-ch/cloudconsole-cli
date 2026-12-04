@@ -9558,6 +9558,7 @@ const (
 	GetV1XcloudContainers200JSONResponseBodyDataPendingActionRestart     GetV1XcloudContainers200JSONResponseBodyDataPendingAction = "restart"
 	GetV1XcloudContainers200JSONResponseBodyDataPendingActionStart       GetV1XcloudContainers200JSONResponseBodyDataPendingAction = "start"
 	GetV1XcloudContainers200JSONResponseBodyDataPendingActionStop        GetV1XcloudContainers200JSONResponseBodyDataPendingAction = "stop"
+	GetV1XcloudContainers200JSONResponseBodyDataPendingActionUpdate      GetV1XcloudContainers200JSONResponseBodyDataPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the GetV1XcloudContainers200JSONResponseBodyDataPendingAction enum.
@@ -9574,6 +9575,8 @@ func (e GetV1XcloudContainers200JSONResponseBodyDataPendingAction) Valid() bool 
 	case GetV1XcloudContainers200JSONResponseBodyDataPendingActionStart:
 		return true
 	case GetV1XcloudContainers200JSONResponseBodyDataPendingActionStop:
+		return true
+	case GetV1XcloudContainers200JSONResponseBodyDataPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -9609,6 +9612,7 @@ const (
 	GetV1XcloudContainers200JSONResponseBodyDataStatusPending      GetV1XcloudContainers200JSONResponseBodyDataStatus = "pending"
 	GetV1XcloudContainers200JSONResponseBodyDataStatusProvisioning GetV1XcloudContainers200JSONResponseBodyDataStatus = "provisioning"
 	GetV1XcloudContainers200JSONResponseBodyDataStatusPulling      GetV1XcloudContainers200JSONResponseBodyDataStatus = "pulling"
+	GetV1XcloudContainers200JSONResponseBodyDataStatusRestarting   GetV1XcloudContainers200JSONResponseBodyDataStatus = "restarting"
 	GetV1XcloudContainers200JSONResponseBodyDataStatusRunning      GetV1XcloudContainers200JSONResponseBodyDataStatus = "running"
 	GetV1XcloudContainers200JSONResponseBodyDataStatusStarting     GetV1XcloudContainers200JSONResponseBodyDataStatus = "starting"
 	GetV1XcloudContainers200JSONResponseBodyDataStatusStopped      GetV1XcloudContainers200JSONResponseBodyDataStatus = "stopped"
@@ -9630,6 +9634,8 @@ func (e GetV1XcloudContainers200JSONResponseBodyDataStatus) Valid() bool {
 	case GetV1XcloudContainers200JSONResponseBodyDataStatusProvisioning:
 		return true
 	case GetV1XcloudContainers200JSONResponseBodyDataStatusPulling:
+		return true
+	case GetV1XcloudContainers200JSONResponseBodyDataStatusRestarting:
 		return true
 	case GetV1XcloudContainers200JSONResponseBodyDataStatusRunning:
 		return true
@@ -9705,6 +9711,7 @@ const (
 	PostV1XcloudContainers201JSONResponseBodyPendingActionRestart     PostV1XcloudContainers201JSONResponseBodyPendingAction = "restart"
 	PostV1XcloudContainers201JSONResponseBodyPendingActionStart       PostV1XcloudContainers201JSONResponseBodyPendingAction = "start"
 	PostV1XcloudContainers201JSONResponseBodyPendingActionStop        PostV1XcloudContainers201JSONResponseBodyPendingAction = "stop"
+	PostV1XcloudContainers201JSONResponseBodyPendingActionUpdate      PostV1XcloudContainers201JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the PostV1XcloudContainers201JSONResponseBodyPendingAction enum.
@@ -9721,6 +9728,8 @@ func (e PostV1XcloudContainers201JSONResponseBodyPendingAction) Valid() bool {
 	case PostV1XcloudContainers201JSONResponseBodyPendingActionStart:
 		return true
 	case PostV1XcloudContainers201JSONResponseBodyPendingActionStop:
+		return true
+	case PostV1XcloudContainers201JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -9756,6 +9765,7 @@ const (
 	PostV1XcloudContainers201JSONResponseBodyStatusPending      PostV1XcloudContainers201JSONResponseBodyStatus = "pending"
 	PostV1XcloudContainers201JSONResponseBodyStatusProvisioning PostV1XcloudContainers201JSONResponseBodyStatus = "provisioning"
 	PostV1XcloudContainers201JSONResponseBodyStatusPulling      PostV1XcloudContainers201JSONResponseBodyStatus = "pulling"
+	PostV1XcloudContainers201JSONResponseBodyStatusRestarting   PostV1XcloudContainers201JSONResponseBodyStatus = "restarting"
 	PostV1XcloudContainers201JSONResponseBodyStatusRunning      PostV1XcloudContainers201JSONResponseBodyStatus = "running"
 	PostV1XcloudContainers201JSONResponseBodyStatusStarting     PostV1XcloudContainers201JSONResponseBodyStatus = "starting"
 	PostV1XcloudContainers201JSONResponseBodyStatusStopped      PostV1XcloudContainers201JSONResponseBodyStatus = "stopped"
@@ -9777,6 +9787,8 @@ func (e PostV1XcloudContainers201JSONResponseBodyStatus) Valid() bool {
 	case PostV1XcloudContainers201JSONResponseBodyStatusProvisioning:
 		return true
 	case PostV1XcloudContainers201JSONResponseBodyStatusPulling:
+		return true
+	case PostV1XcloudContainers201JSONResponseBodyStatusRestarting:
 		return true
 	case PostV1XcloudContainers201JSONResponseBodyStatusRunning:
 		return true
@@ -9801,6 +9813,7 @@ const (
 	DeleteV1XcloudContainersId202JSONResponseBodyPendingActionRestart     DeleteV1XcloudContainersId202JSONResponseBodyPendingAction = "restart"
 	DeleteV1XcloudContainersId202JSONResponseBodyPendingActionStart       DeleteV1XcloudContainersId202JSONResponseBodyPendingAction = "start"
 	DeleteV1XcloudContainersId202JSONResponseBodyPendingActionStop        DeleteV1XcloudContainersId202JSONResponseBodyPendingAction = "stop"
+	DeleteV1XcloudContainersId202JSONResponseBodyPendingActionUpdate      DeleteV1XcloudContainersId202JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the DeleteV1XcloudContainersId202JSONResponseBodyPendingAction enum.
@@ -9817,6 +9830,8 @@ func (e DeleteV1XcloudContainersId202JSONResponseBodyPendingAction) Valid() bool
 	case DeleteV1XcloudContainersId202JSONResponseBodyPendingActionStart:
 		return true
 	case DeleteV1XcloudContainersId202JSONResponseBodyPendingActionStop:
+		return true
+	case DeleteV1XcloudContainersId202JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -9852,6 +9867,7 @@ const (
 	DeleteV1XcloudContainersId202JSONResponseBodyStatusPending      DeleteV1XcloudContainersId202JSONResponseBodyStatus = "pending"
 	DeleteV1XcloudContainersId202JSONResponseBodyStatusProvisioning DeleteV1XcloudContainersId202JSONResponseBodyStatus = "provisioning"
 	DeleteV1XcloudContainersId202JSONResponseBodyStatusPulling      DeleteV1XcloudContainersId202JSONResponseBodyStatus = "pulling"
+	DeleteV1XcloudContainersId202JSONResponseBodyStatusRestarting   DeleteV1XcloudContainersId202JSONResponseBodyStatus = "restarting"
 	DeleteV1XcloudContainersId202JSONResponseBodyStatusRunning      DeleteV1XcloudContainersId202JSONResponseBodyStatus = "running"
 	DeleteV1XcloudContainersId202JSONResponseBodyStatusStarting     DeleteV1XcloudContainersId202JSONResponseBodyStatus = "starting"
 	DeleteV1XcloudContainersId202JSONResponseBodyStatusStopped      DeleteV1XcloudContainersId202JSONResponseBodyStatus = "stopped"
@@ -9873,6 +9889,8 @@ func (e DeleteV1XcloudContainersId202JSONResponseBodyStatus) Valid() bool {
 	case DeleteV1XcloudContainersId202JSONResponseBodyStatusProvisioning:
 		return true
 	case DeleteV1XcloudContainersId202JSONResponseBodyStatusPulling:
+		return true
+	case DeleteV1XcloudContainersId202JSONResponseBodyStatusRestarting:
 		return true
 	case DeleteV1XcloudContainersId202JSONResponseBodyStatusRunning:
 		return true
@@ -9897,6 +9915,7 @@ const (
 	GetV1XcloudContainersId200JSONResponseBodyPendingActionRestart     GetV1XcloudContainersId200JSONResponseBodyPendingAction = "restart"
 	GetV1XcloudContainersId200JSONResponseBodyPendingActionStart       GetV1XcloudContainersId200JSONResponseBodyPendingAction = "start"
 	GetV1XcloudContainersId200JSONResponseBodyPendingActionStop        GetV1XcloudContainersId200JSONResponseBodyPendingAction = "stop"
+	GetV1XcloudContainersId200JSONResponseBodyPendingActionUpdate      GetV1XcloudContainersId200JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the GetV1XcloudContainersId200JSONResponseBodyPendingAction enum.
@@ -9913,6 +9932,8 @@ func (e GetV1XcloudContainersId200JSONResponseBodyPendingAction) Valid() bool {
 	case GetV1XcloudContainersId200JSONResponseBodyPendingActionStart:
 		return true
 	case GetV1XcloudContainersId200JSONResponseBodyPendingActionStop:
+		return true
+	case GetV1XcloudContainersId200JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -9948,6 +9969,7 @@ const (
 	GetV1XcloudContainersId200JSONResponseBodyStatusPending      GetV1XcloudContainersId200JSONResponseBodyStatus = "pending"
 	GetV1XcloudContainersId200JSONResponseBodyStatusProvisioning GetV1XcloudContainersId200JSONResponseBodyStatus = "provisioning"
 	GetV1XcloudContainersId200JSONResponseBodyStatusPulling      GetV1XcloudContainersId200JSONResponseBodyStatus = "pulling"
+	GetV1XcloudContainersId200JSONResponseBodyStatusRestarting   GetV1XcloudContainersId200JSONResponseBodyStatus = "restarting"
 	GetV1XcloudContainersId200JSONResponseBodyStatusRunning      GetV1XcloudContainersId200JSONResponseBodyStatus = "running"
 	GetV1XcloudContainersId200JSONResponseBodyStatusStarting     GetV1XcloudContainersId200JSONResponseBodyStatus = "starting"
 	GetV1XcloudContainersId200JSONResponseBodyStatusStopped      GetV1XcloudContainersId200JSONResponseBodyStatus = "stopped"
@@ -9970,6 +9992,8 @@ func (e GetV1XcloudContainersId200JSONResponseBodyStatus) Valid() bool {
 		return true
 	case GetV1XcloudContainersId200JSONResponseBodyStatusPulling:
 		return true
+	case GetV1XcloudContainersId200JSONResponseBodyStatusRestarting:
+		return true
 	case GetV1XcloudContainersId200JSONResponseBodyStatusRunning:
 		return true
 	case GetV1XcloudContainersId200JSONResponseBodyStatusStarting:
@@ -9979,6 +10003,129 @@ func (e GetV1XcloudContainersId200JSONResponseBodyStatus) Valid() bool {
 	case GetV1XcloudContainersId200JSONResponseBodyStatusStopping:
 		return true
 	case GetV1XcloudContainersId200JSONResponseBodyStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchV1XcloudContainersIdJSONBodyRestartPolicy.
+const (
+	PatchV1XcloudContainersIdJSONBodyRestartPolicyAlways    PatchV1XcloudContainersIdJSONBodyRestartPolicy = "always"
+	PatchV1XcloudContainersIdJSONBodyRestartPolicyNever     PatchV1XcloudContainersIdJSONBodyRestartPolicy = "never"
+	PatchV1XcloudContainersIdJSONBodyRestartPolicyOnFailure PatchV1XcloudContainersIdJSONBodyRestartPolicy = "on_failure"
+)
+
+// Valid indicates whether the value is a known member of the PatchV1XcloudContainersIdJSONBodyRestartPolicy enum.
+func (e PatchV1XcloudContainersIdJSONBodyRestartPolicy) Valid() bool {
+	switch e {
+	case PatchV1XcloudContainersIdJSONBodyRestartPolicyAlways:
+		return true
+	case PatchV1XcloudContainersIdJSONBodyRestartPolicyNever:
+		return true
+	case PatchV1XcloudContainersIdJSONBodyRestartPolicyOnFailure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchV1XcloudContainersId202JSONResponseBodyPendingAction.
+const (
+	PatchV1XcloudContainersId202JSONResponseBodyPendingActionCreate      PatchV1XcloudContainersId202JSONResponseBodyPendingAction = "create"
+	PatchV1XcloudContainersId202JSONResponseBodyPendingActionDelete      PatchV1XcloudContainersId202JSONResponseBodyPendingAction = "delete"
+	PatchV1XcloudContainersId202JSONResponseBodyPendingActionLessThannil PatchV1XcloudContainersId202JSONResponseBodyPendingAction = "<nil>"
+	PatchV1XcloudContainersId202JSONResponseBodyPendingActionRestart     PatchV1XcloudContainersId202JSONResponseBodyPendingAction = "restart"
+	PatchV1XcloudContainersId202JSONResponseBodyPendingActionStart       PatchV1XcloudContainersId202JSONResponseBodyPendingAction = "start"
+	PatchV1XcloudContainersId202JSONResponseBodyPendingActionStop        PatchV1XcloudContainersId202JSONResponseBodyPendingAction = "stop"
+	PatchV1XcloudContainersId202JSONResponseBodyPendingActionUpdate      PatchV1XcloudContainersId202JSONResponseBodyPendingAction = "update"
+)
+
+// Valid indicates whether the value is a known member of the PatchV1XcloudContainersId202JSONResponseBodyPendingAction enum.
+func (e PatchV1XcloudContainersId202JSONResponseBodyPendingAction) Valid() bool {
+	switch e {
+	case PatchV1XcloudContainersId202JSONResponseBodyPendingActionCreate:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyPendingActionDelete:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyPendingActionLessThannil:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyPendingActionRestart:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyPendingActionStart:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyPendingActionStop:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyPendingActionUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy.
+const (
+	PatchV1XcloudContainersId202JSONResponseBodyRestartPolicyAlways    PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy = "always"
+	PatchV1XcloudContainersId202JSONResponseBodyRestartPolicyNever     PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy = "never"
+	PatchV1XcloudContainersId202JSONResponseBodyRestartPolicyOnFailure PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy = "on_failure"
+)
+
+// Valid indicates whether the value is a known member of the PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy enum.
+func (e PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy) Valid() bool {
+	switch e {
+	case PatchV1XcloudContainersId202JSONResponseBodyRestartPolicyAlways:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyRestartPolicyNever:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyRestartPolicyOnFailure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchV1XcloudContainersId202JSONResponseBodyStatus.
+const (
+	PatchV1XcloudContainersId202JSONResponseBodyStatusDeleting     PatchV1XcloudContainersId202JSONResponseBodyStatus = "deleting"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusError        PatchV1XcloudContainersId202JSONResponseBodyStatus = "error"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusExited       PatchV1XcloudContainersId202JSONResponseBodyStatus = "exited"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusPending      PatchV1XcloudContainersId202JSONResponseBodyStatus = "pending"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusProvisioning PatchV1XcloudContainersId202JSONResponseBodyStatus = "provisioning"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusPulling      PatchV1XcloudContainersId202JSONResponseBodyStatus = "pulling"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusRestarting   PatchV1XcloudContainersId202JSONResponseBodyStatus = "restarting"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusRunning      PatchV1XcloudContainersId202JSONResponseBodyStatus = "running"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusStarting     PatchV1XcloudContainersId202JSONResponseBodyStatus = "starting"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusStopped      PatchV1XcloudContainersId202JSONResponseBodyStatus = "stopped"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusStopping     PatchV1XcloudContainersId202JSONResponseBodyStatus = "stopping"
+	PatchV1XcloudContainersId202JSONResponseBodyStatusUnknown      PatchV1XcloudContainersId202JSONResponseBodyStatus = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the PatchV1XcloudContainersId202JSONResponseBodyStatus enum.
+func (e PatchV1XcloudContainersId202JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusDeleting:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusError:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusExited:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusPending:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusProvisioning:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusPulling:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusRestarting:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusRunning:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusStarting:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusStopped:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusStopping:
+		return true
+	case PatchV1XcloudContainersId202JSONResponseBodyStatusUnknown:
 		return true
 	default:
 		return false
@@ -10023,6 +10170,7 @@ const (
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingActionRestart     PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingAction = "restart"
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingActionStart       PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingAction = "start"
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingActionStop        PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingAction = "stop"
+	PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingActionUpdate      PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingAction enum.
@@ -10039,6 +10187,8 @@ func (e PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingAction) Vali
 	case PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingActionStart:
 		return true
 	case PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingActionStop:
+		return true
+	case PostV1XcloudContainersIdElasticIps201JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -10074,6 +10224,7 @@ const (
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusPending      PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus = "pending"
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusProvisioning PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus = "provisioning"
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusPulling      PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus = "pulling"
+	PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusRestarting   PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus = "restarting"
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusRunning      PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus = "running"
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusStarting     PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus = "starting"
 	PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusStopped      PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus = "stopped"
@@ -10095,6 +10246,8 @@ func (e PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus) Valid() boo
 	case PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusProvisioning:
 		return true
 	case PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusPulling:
+		return true
+	case PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusRestarting:
 		return true
 	case PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatusRunning:
 		return true
@@ -10119,6 +10272,7 @@ const (
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingActionRestart     DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingAction = "restart"
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingActionStart       DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingAction = "start"
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingActionStop        DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingAction = "stop"
+	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingActionUpdate      DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingAction enum.
@@ -10135,6 +10289,8 @@ func (e DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendin
 	case DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingActionStart:
 		return true
 	case DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingActionStop:
+		return true
+	case DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -10170,6 +10326,7 @@ const (
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusPending      DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus = "pending"
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusProvisioning DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus = "provisioning"
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusPulling      DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus = "pulling"
+	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusRestarting   DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus = "restarting"
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusRunning      DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus = "running"
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusStarting     DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus = "starting"
 	DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusStopped      DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus = "stopped"
@@ -10191,6 +10348,8 @@ func (e DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus
 	case DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusProvisioning:
 		return true
 	case DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusPulling:
+		return true
+	case DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusRestarting:
 		return true
 	case DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatusRunning:
 		return true
@@ -10228,6 +10387,54 @@ func (e GetV1XcloudContainersIdFilesStat200JSONResponseBodyType) Valid() bool {
 	}
 }
 
+// Defines values for GetV1XcloudContainersIdMetricsHistoryParamsRange.
+const (
+	GetV1XcloudContainersIdMetricsHistoryParamsRangeN1h  GetV1XcloudContainersIdMetricsHistoryParamsRange = "1h"
+	GetV1XcloudContainersIdMetricsHistoryParamsRangeN24h GetV1XcloudContainersIdMetricsHistoryParamsRange = "24h"
+	GetV1XcloudContainersIdMetricsHistoryParamsRangeN6h  GetV1XcloudContainersIdMetricsHistoryParamsRange = "6h"
+	GetV1XcloudContainersIdMetricsHistoryParamsRangeN7d  GetV1XcloudContainersIdMetricsHistoryParamsRange = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetV1XcloudContainersIdMetricsHistoryParamsRange enum.
+func (e GetV1XcloudContainersIdMetricsHistoryParamsRange) Valid() bool {
+	switch e {
+	case GetV1XcloudContainersIdMetricsHistoryParamsRangeN1h:
+		return true
+	case GetV1XcloudContainersIdMetricsHistoryParamsRangeN24h:
+		return true
+	case GetV1XcloudContainersIdMetricsHistoryParamsRangeN6h:
+		return true
+	case GetV1XcloudContainersIdMetricsHistoryParamsRangeN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange.
+const (
+	GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN1h  GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange = "1h"
+	GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN24h GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange = "24h"
+	GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN6h  GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange = "6h"
+	GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN7d  GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange enum.
+func (e GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange) Valid() bool {
+	switch e {
+	case GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN1h:
+		return true
+	case GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN24h:
+		return true
+	case GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN6h:
+		return true
+	case GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRangeN7d:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction.
 const (
 	PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionCreate      PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction = "create"
@@ -10236,6 +10443,7 @@ const (
 	PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionRestart     PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction = "restart"
 	PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionStart       PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction = "start"
 	PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionStop        PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction = "stop"
+	PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionUpdate      PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction enum.
@@ -10252,6 +10460,8 @@ func (e PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction) Valid()
 	case PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionStart:
 		return true
 	case PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionStop:
+		return true
+	case PostV1XcloudContainersIdRestart202JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -10287,6 +10497,7 @@ const (
 	PostV1XcloudContainersIdRestart202JSONResponseBodyStatusPending      PostV1XcloudContainersIdRestart202JSONResponseBodyStatus = "pending"
 	PostV1XcloudContainersIdRestart202JSONResponseBodyStatusProvisioning PostV1XcloudContainersIdRestart202JSONResponseBodyStatus = "provisioning"
 	PostV1XcloudContainersIdRestart202JSONResponseBodyStatusPulling      PostV1XcloudContainersIdRestart202JSONResponseBodyStatus = "pulling"
+	PostV1XcloudContainersIdRestart202JSONResponseBodyStatusRestarting   PostV1XcloudContainersIdRestart202JSONResponseBodyStatus = "restarting"
 	PostV1XcloudContainersIdRestart202JSONResponseBodyStatusRunning      PostV1XcloudContainersIdRestart202JSONResponseBodyStatus = "running"
 	PostV1XcloudContainersIdRestart202JSONResponseBodyStatusStarting     PostV1XcloudContainersIdRestart202JSONResponseBodyStatus = "starting"
 	PostV1XcloudContainersIdRestart202JSONResponseBodyStatusStopped      PostV1XcloudContainersIdRestart202JSONResponseBodyStatus = "stopped"
@@ -10308,6 +10519,8 @@ func (e PostV1XcloudContainersIdRestart202JSONResponseBodyStatus) Valid() bool {
 	case PostV1XcloudContainersIdRestart202JSONResponseBodyStatusProvisioning:
 		return true
 	case PostV1XcloudContainersIdRestart202JSONResponseBodyStatusPulling:
+		return true
+	case PostV1XcloudContainersIdRestart202JSONResponseBodyStatusRestarting:
 		return true
 	case PostV1XcloudContainersIdRestart202JSONResponseBodyStatusRunning:
 		return true
@@ -10332,6 +10545,7 @@ const (
 	PostV1XcloudContainersIdStart202JSONResponseBodyPendingActionRestart     PostV1XcloudContainersIdStart202JSONResponseBodyPendingAction = "restart"
 	PostV1XcloudContainersIdStart202JSONResponseBodyPendingActionStart       PostV1XcloudContainersIdStart202JSONResponseBodyPendingAction = "start"
 	PostV1XcloudContainersIdStart202JSONResponseBodyPendingActionStop        PostV1XcloudContainersIdStart202JSONResponseBodyPendingAction = "stop"
+	PostV1XcloudContainersIdStart202JSONResponseBodyPendingActionUpdate      PostV1XcloudContainersIdStart202JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the PostV1XcloudContainersIdStart202JSONResponseBodyPendingAction enum.
@@ -10348,6 +10562,8 @@ func (e PostV1XcloudContainersIdStart202JSONResponseBodyPendingAction) Valid() b
 	case PostV1XcloudContainersIdStart202JSONResponseBodyPendingActionStart:
 		return true
 	case PostV1XcloudContainersIdStart202JSONResponseBodyPendingActionStop:
+		return true
+	case PostV1XcloudContainersIdStart202JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -10383,6 +10599,7 @@ const (
 	PostV1XcloudContainersIdStart202JSONResponseBodyStatusPending      PostV1XcloudContainersIdStart202JSONResponseBodyStatus = "pending"
 	PostV1XcloudContainersIdStart202JSONResponseBodyStatusProvisioning PostV1XcloudContainersIdStart202JSONResponseBodyStatus = "provisioning"
 	PostV1XcloudContainersIdStart202JSONResponseBodyStatusPulling      PostV1XcloudContainersIdStart202JSONResponseBodyStatus = "pulling"
+	PostV1XcloudContainersIdStart202JSONResponseBodyStatusRestarting   PostV1XcloudContainersIdStart202JSONResponseBodyStatus = "restarting"
 	PostV1XcloudContainersIdStart202JSONResponseBodyStatusRunning      PostV1XcloudContainersIdStart202JSONResponseBodyStatus = "running"
 	PostV1XcloudContainersIdStart202JSONResponseBodyStatusStarting     PostV1XcloudContainersIdStart202JSONResponseBodyStatus = "starting"
 	PostV1XcloudContainersIdStart202JSONResponseBodyStatusStopped      PostV1XcloudContainersIdStart202JSONResponseBodyStatus = "stopped"
@@ -10404,6 +10621,8 @@ func (e PostV1XcloudContainersIdStart202JSONResponseBodyStatus) Valid() bool {
 	case PostV1XcloudContainersIdStart202JSONResponseBodyStatusProvisioning:
 		return true
 	case PostV1XcloudContainersIdStart202JSONResponseBodyStatusPulling:
+		return true
+	case PostV1XcloudContainersIdStart202JSONResponseBodyStatusRestarting:
 		return true
 	case PostV1XcloudContainersIdStart202JSONResponseBodyStatusRunning:
 		return true
@@ -10428,6 +10647,7 @@ const (
 	PostV1XcloudContainersIdStop202JSONResponseBodyPendingActionRestart     PostV1XcloudContainersIdStop202JSONResponseBodyPendingAction = "restart"
 	PostV1XcloudContainersIdStop202JSONResponseBodyPendingActionStart       PostV1XcloudContainersIdStop202JSONResponseBodyPendingAction = "start"
 	PostV1XcloudContainersIdStop202JSONResponseBodyPendingActionStop        PostV1XcloudContainersIdStop202JSONResponseBodyPendingAction = "stop"
+	PostV1XcloudContainersIdStop202JSONResponseBodyPendingActionUpdate      PostV1XcloudContainersIdStop202JSONResponseBodyPendingAction = "update"
 )
 
 // Valid indicates whether the value is a known member of the PostV1XcloudContainersIdStop202JSONResponseBodyPendingAction enum.
@@ -10444,6 +10664,8 @@ func (e PostV1XcloudContainersIdStop202JSONResponseBodyPendingAction) Valid() bo
 	case PostV1XcloudContainersIdStop202JSONResponseBodyPendingActionStart:
 		return true
 	case PostV1XcloudContainersIdStop202JSONResponseBodyPendingActionStop:
+		return true
+	case PostV1XcloudContainersIdStop202JSONResponseBodyPendingActionUpdate:
 		return true
 	default:
 		return false
@@ -10479,6 +10701,7 @@ const (
 	PostV1XcloudContainersIdStop202JSONResponseBodyStatusPending      PostV1XcloudContainersIdStop202JSONResponseBodyStatus = "pending"
 	PostV1XcloudContainersIdStop202JSONResponseBodyStatusProvisioning PostV1XcloudContainersIdStop202JSONResponseBodyStatus = "provisioning"
 	PostV1XcloudContainersIdStop202JSONResponseBodyStatusPulling      PostV1XcloudContainersIdStop202JSONResponseBodyStatus = "pulling"
+	PostV1XcloudContainersIdStop202JSONResponseBodyStatusRestarting   PostV1XcloudContainersIdStop202JSONResponseBodyStatus = "restarting"
 	PostV1XcloudContainersIdStop202JSONResponseBodyStatusRunning      PostV1XcloudContainersIdStop202JSONResponseBodyStatus = "running"
 	PostV1XcloudContainersIdStop202JSONResponseBodyStatusStarting     PostV1XcloudContainersIdStop202JSONResponseBodyStatus = "starting"
 	PostV1XcloudContainersIdStop202JSONResponseBodyStatusStopped      PostV1XcloudContainersIdStop202JSONResponseBodyStatus = "stopped"
@@ -10500,6 +10723,8 @@ func (e PostV1XcloudContainersIdStop202JSONResponseBodyStatus) Valid() bool {
 	case PostV1XcloudContainersIdStop202JSONResponseBodyStatusProvisioning:
 		return true
 	case PostV1XcloudContainersIdStop202JSONResponseBodyStatusPulling:
+		return true
+	case PostV1XcloudContainersIdStop202JSONResponseBodyStatusRestarting:
 		return true
 	case PostV1XcloudContainersIdStop202JSONResponseBodyStatusRunning:
 		return true
@@ -13683,31 +13908,31 @@ func (e PostV1XcloudVolumesIdResize200JSONResponseBodyCostMode) Valid() bool {
 
 // Defines values for PostV1XcloudVolumesIdResize200JSONResponseBodyState.
 const (
-	Attached  PostV1XcloudVolumesIdResize200JSONResponseBodyState = "attached"
-	Attaching PostV1XcloudVolumesIdResize200JSONResponseBodyState = "attaching"
-	Detached  PostV1XcloudVolumesIdResize200JSONResponseBodyState = "detached"
-	Detaching PostV1XcloudVolumesIdResize200JSONResponseBodyState = "detaching"
-	Error     PostV1XcloudVolumesIdResize200JSONResponseBodyState = "error"
-	Restoring PostV1XcloudVolumesIdResize200JSONResponseBodyState = "restoring"
-	Unknown   PostV1XcloudVolumesIdResize200JSONResponseBodyState = "unknown"
+	PostV1XcloudVolumesIdResize200JSONResponseBodyStateAttached  PostV1XcloudVolumesIdResize200JSONResponseBodyState = "attached"
+	PostV1XcloudVolumesIdResize200JSONResponseBodyStateAttaching PostV1XcloudVolumesIdResize200JSONResponseBodyState = "attaching"
+	PostV1XcloudVolumesIdResize200JSONResponseBodyStateDetached  PostV1XcloudVolumesIdResize200JSONResponseBodyState = "detached"
+	PostV1XcloudVolumesIdResize200JSONResponseBodyStateDetaching PostV1XcloudVolumesIdResize200JSONResponseBodyState = "detaching"
+	PostV1XcloudVolumesIdResize200JSONResponseBodyStateError     PostV1XcloudVolumesIdResize200JSONResponseBodyState = "error"
+	PostV1XcloudVolumesIdResize200JSONResponseBodyStateRestoring PostV1XcloudVolumesIdResize200JSONResponseBodyState = "restoring"
+	PostV1XcloudVolumesIdResize200JSONResponseBodyStateUnknown   PostV1XcloudVolumesIdResize200JSONResponseBodyState = "unknown"
 )
 
 // Valid indicates whether the value is a known member of the PostV1XcloudVolumesIdResize200JSONResponseBodyState enum.
 func (e PostV1XcloudVolumesIdResize200JSONResponseBodyState) Valid() bool {
 	switch e {
-	case Attached:
+	case PostV1XcloudVolumesIdResize200JSONResponseBodyStateAttached:
 		return true
-	case Attaching:
+	case PostV1XcloudVolumesIdResize200JSONResponseBodyStateAttaching:
 		return true
-	case Detached:
+	case PostV1XcloudVolumesIdResize200JSONResponseBodyStateDetached:
 		return true
-	case Detaching:
+	case PostV1XcloudVolumesIdResize200JSONResponseBodyStateDetaching:
 		return true
-	case Error:
+	case PostV1XcloudVolumesIdResize200JSONResponseBodyStateError:
 		return true
-	case Restoring:
+	case PostV1XcloudVolumesIdResize200JSONResponseBodyStateRestoring:
 		return true
-	case Unknown:
+	case PostV1XcloudVolumesIdResize200JSONResponseBodyStateUnknown:
 		return true
 	default:
 		return false
@@ -13830,19 +14055,19 @@ func (e PostV1XcloudVolumesIdSnapshots201JSONResponseBodyCostMode) Valid() bool 
 
 // Defines values for PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform.
 const (
-	LessThannil PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform = "<nil>"
-	Linux       PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform = "linux"
-	Macos       PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform = "macos"
+	PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatformLessThannil PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform = "<nil>"
+	PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatformLinux       PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform = "linux"
+	PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatformMacos       PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform = "macos"
 )
 
 // Valid indicates whether the value is a known member of the PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform enum.
 func (e PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatform) Valid() bool {
 	switch e {
-	case LessThannil:
+	case PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatformLessThannil:
 		return true
-	case Linux:
+	case PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatformLinux:
 		return true
-	case Macos:
+	case PostV1XcloudVolumesIdSnapshots201JSONResponseBodyPlatformMacos:
 		return true
 	default:
 		return false
@@ -16999,6 +17224,37 @@ type GetV1XcloudContainersId200JSONResponseBodyRestartPolicy string
 // GetV1XcloudContainersId200JSONResponseBodyStatus defines parameters for GetV1XcloudContainersId.
 type GetV1XcloudContainersId200JSONResponseBodyStatus string
 
+// PatchV1XcloudContainersIdJSONBody defines parameters for PatchV1XcloudContainersId.
+type PatchV1XcloudContainersIdJSONBody struct {
+	Args           *[]string                                       `json:"args,omitempty"`
+	Command        *[]string                                       `json:"command,omitempty"`
+	CpuCores       *int                                            `json:"cpuCores,omitempty"`
+	Env            *map[string]string                              `json:"env,omitempty"`
+	Flavor         *string                                         `json:"flavor,omitempty"`
+	Hostname       *string                                         `json:"hostname,omitempty"`
+	MemoryGib      *int                                            `json:"memoryGib,omitempty"`
+	Network        *string                                         `json:"network,omitempty"`
+	RestartPolicy  *PatchV1XcloudContainersIdJSONBodyRestartPolicy `json:"restartPolicy,omitempty"`
+	SecurityGroups *[]string                                       `json:"securityGroups,omitempty"`
+	Volumes        *[]struct {
+		Path     string             `json:"path"`
+		ReadOnly *bool              `json:"readOnly,omitempty"`
+		VolumeId openapi_types.UUID `json:"volumeId"`
+	} `json:"volumes,omitempty"`
+}
+
+// PatchV1XcloudContainersIdJSONBodyRestartPolicy defines parameters for PatchV1XcloudContainersId.
+type PatchV1XcloudContainersIdJSONBodyRestartPolicy string
+
+// PatchV1XcloudContainersId202JSONResponseBodyPendingAction defines parameters for PatchV1XcloudContainersId.
+type PatchV1XcloudContainersId202JSONResponseBodyPendingAction string
+
+// PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy defines parameters for PatchV1XcloudContainersId.
+type PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy string
+
+// PatchV1XcloudContainersId202JSONResponseBodyStatus defines parameters for PatchV1XcloudContainersId.
+type PatchV1XcloudContainersId202JSONResponseBodyStatus string
+
 // PostV1XcloudContainersIdElasticIpsJSONBody defines parameters for PostV1XcloudContainersIdElasticIps.
 type PostV1XcloudContainersIdElasticIpsJSONBody struct {
 	union json.RawMessage
@@ -17062,6 +17318,17 @@ type GetV1XcloudContainersIdFilesStatParams struct {
 
 // GetV1XcloudContainersIdFilesStat200JSONResponseBodyType defines parameters for GetV1XcloudContainersIdFilesStat.
 type GetV1XcloudContainersIdFilesStat200JSONResponseBodyType string
+
+// GetV1XcloudContainersIdMetricsHistoryParams defines parameters for GetV1XcloudContainersIdMetricsHistory.
+type GetV1XcloudContainersIdMetricsHistoryParams struct {
+	Range *GetV1XcloudContainersIdMetricsHistoryParamsRange `form:"range,omitempty" json:"range,omitempty"`
+}
+
+// GetV1XcloudContainersIdMetricsHistoryParamsRange defines parameters for GetV1XcloudContainersIdMetricsHistory.
+type GetV1XcloudContainersIdMetricsHistoryParamsRange string
+
+// GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange defines parameters for GetV1XcloudContainersIdMetricsHistory.
+type GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange string
 
 // PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction defines parameters for PostV1XcloudContainersIdRestart.
 type PostV1XcloudContainersIdRestart202JSONResponseBodyPendingAction string
@@ -18167,6 +18434,9 @@ type PostV1XcloudContainersJSONRequestBody PostV1XcloudContainersJSONBody
 
 // PostV1XcloudContainersRegistriesJSONRequestBody defines body for PostV1XcloudContainersRegistries for application/json ContentType.
 type PostV1XcloudContainersRegistriesJSONRequestBody PostV1XcloudContainersRegistriesJSONBody
+
+// PatchV1XcloudContainersIdJSONRequestBody defines body for PatchV1XcloudContainersId for application/json ContentType.
+type PatchV1XcloudContainersIdJSONRequestBody PatchV1XcloudContainersIdJSONBody
 
 // PostV1XcloudContainersIdElasticIpsJSONRequestBody defines body for PostV1XcloudContainersIdElasticIps for application/json ContentType.
 type PostV1XcloudContainersIdElasticIpsJSONRequestBody PostV1XcloudContainersIdElasticIpsJSONBody
@@ -22817,6 +23087,11 @@ type ClientInterface interface {
 	// GetV1XcloudContainersId request
 	GetV1XcloudContainersId(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PatchV1XcloudContainersIdWithBody request with any body
+	PatchV1XcloudContainersIdWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PatchV1XcloudContainersId(ctx context.Context, id openapi_types.UUID, body PatchV1XcloudContainersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PostV1XcloudContainersIdElasticIpsWithBody request with any body
 	PostV1XcloudContainersIdElasticIpsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -22839,6 +23114,9 @@ type ClientInterface interface {
 
 	// GetV1XcloudContainersIdMetrics request
 	GetV1XcloudContainersIdMetrics(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetV1XcloudContainersIdMetricsHistory request
+	GetV1XcloudContainersIdMetricsHistory(ctx context.Context, id openapi_types.UUID, params *GetV1XcloudContainersIdMetricsHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostV1XcloudContainersIdRestart request
 	PostV1XcloudContainersIdRestart(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -26574,6 +26852,30 @@ func (c *Client) GetV1XcloudContainersId(ctx context.Context, id openapi_types.U
 	return c.Client.Do(req)
 }
 
+func (c *Client) PatchV1XcloudContainersIdWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchV1XcloudContainersIdRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PatchV1XcloudContainersId(ctx context.Context, id openapi_types.UUID, body PatchV1XcloudContainersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchV1XcloudContainersIdRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) PostV1XcloudContainersIdElasticIpsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostV1XcloudContainersIdElasticIpsRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -26660,6 +26962,18 @@ func (c *Client) GetV1XcloudContainersIdLogs(ctx context.Context, id openapi_typ
 
 func (c *Client) GetV1XcloudContainersIdMetrics(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetV1XcloudContainersIdMetricsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetV1XcloudContainersIdMetricsHistory(ctx context.Context, id openapi_types.UUID, params *GetV1XcloudContainersIdMetricsHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetV1XcloudContainersIdMetricsHistoryRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -36718,6 +37032,53 @@ func NewGetV1XcloudContainersIdRequest(server string, id openapi_types.UUID) (*h
 	return req, nil
 }
 
+// NewPatchV1XcloudContainersIdRequest calls the generic PatchV1XcloudContainersId builder with application/json body
+func NewPatchV1XcloudContainersIdRequest(server string, id openapi_types.UUID, body PatchV1XcloudContainersIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchV1XcloudContainersIdRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPatchV1XcloudContainersIdRequestWithBody generates requests for PatchV1XcloudContainersId with any type of body
+func NewPatchV1XcloudContainersIdRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/xcloud/containers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewPostV1XcloudContainersIdElasticIpsRequest calls the generic PostV1XcloudContainersIdElasticIps builder with application/json body
 func NewPostV1XcloudContainersIdElasticIpsRequest(server string, id openapi_types.UUID, body PostV1XcloudContainersIdElasticIpsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -37049,6 +37410,67 @@ func NewGetV1XcloudContainersIdMetricsRequest(server string, id openapi_types.UU
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetV1XcloudContainersIdMetricsHistoryRequest generates requests for GetV1XcloudContainersIdMetricsHistory
+func NewGetV1XcloudContainersIdMetricsHistoryRequest(server string, id openapi_types.UUID, params *GetV1XcloudContainersIdMetricsHistoryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/xcloud/containers/%s/metrics/history", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Range != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "range", *params.Range, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -40837,6 +41259,11 @@ type ClientWithResponsesInterface interface {
 	// GetV1XcloudContainersIdWithResponse request
 	GetV1XcloudContainersIdWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetV1XcloudContainersIdResponse, error)
 
+	// PatchV1XcloudContainersIdWithBodyWithResponse request with any body
+	PatchV1XcloudContainersIdWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchV1XcloudContainersIdResponse, error)
+
+	PatchV1XcloudContainersIdWithResponse(ctx context.Context, id openapi_types.UUID, body PatchV1XcloudContainersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchV1XcloudContainersIdResponse, error)
+
 	// PostV1XcloudContainersIdElasticIpsWithBodyWithResponse request with any body
 	PostV1XcloudContainersIdElasticIpsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostV1XcloudContainersIdElasticIpsResponse, error)
 
@@ -40859,6 +41286,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetV1XcloudContainersIdMetricsWithResponse request
 	GetV1XcloudContainersIdMetricsWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetV1XcloudContainersIdMetricsResponse, error)
+
+	// GetV1XcloudContainersIdMetricsHistoryWithResponse request
+	GetV1XcloudContainersIdMetricsHistoryWithResponse(ctx context.Context, id openapi_types.UUID, params *GetV1XcloudContainersIdMetricsHistoryParams, reqEditors ...RequestEditorFn) (*GetV1XcloudContainersIdMetricsHistoryResponse, error)
 
 	// PostV1XcloudContainersIdRestartWithResponse request
 	PostV1XcloudContainersIdRestartWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PostV1XcloudContainersIdRestartResponse, error)
@@ -53934,6 +54364,7 @@ type GetV1XcloudContainersResponse struct {
 			FinishedAt      *string                                                    `json:"finishedAt"`
 			FlavorSlug      *string                                                    `json:"flavorSlug"`
 			HardwareAddress *string                                                    `json:"hardwareAddress"`
+			Hostname        *string                                                    `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                    `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                         `json:"id"`
 			Image           string                                                     `json:"image"`
@@ -53955,6 +54386,7 @@ type GetV1XcloudContainersResponse struct {
 			StartedAt       *string                                                    `json:"startedAt"`
 			Status          GetV1XcloudContainers200JSONResponseBodyDataStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                         `json:"tenantId"`
+			UpdateError     *string                                                    `json:"updateError,omitempty"`
 			UpdatedAt       string                                                     `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -54012,6 +54444,7 @@ type PostV1XcloudContainersResponse struct {
 		FinishedAt      *string                                                 `json:"finishedAt"`
 		FlavorSlug      *string                                                 `json:"flavorSlug"`
 		HardwareAddress *string                                                 `json:"hardwareAddress"`
+		Hostname        *string                                                 `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                 `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                      `json:"id"`
 		Image           string                                                  `json:"image"`
@@ -54033,6 +54466,7 @@ type PostV1XcloudContainersResponse struct {
 		StartedAt       *string                                                 `json:"startedAt"`
 		Status          PostV1XcloudContainers201JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                      `json:"tenantId"`
+		UpdateError     *string                                                 `json:"updateError,omitempty"`
 		UpdatedAt       string                                                  `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -54352,6 +54786,7 @@ type DeleteV1XcloudContainersIdResponse struct {
 		FinishedAt      *string                                                     `json:"finishedAt"`
 		FlavorSlug      *string                                                     `json:"flavorSlug"`
 		HardwareAddress *string                                                     `json:"hardwareAddress"`
+		Hostname        *string                                                     `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                     `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                          `json:"id"`
 		Image           string                                                      `json:"image"`
@@ -54373,6 +54808,7 @@ type DeleteV1XcloudContainersIdResponse struct {
 		StartedAt       *string                                                     `json:"startedAt"`
 		Status          DeleteV1XcloudContainersId202JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                          `json:"tenantId"`
+		UpdateError     *string                                                     `json:"updateError,omitempty"`
 		UpdatedAt       string                                                      `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -54461,6 +54897,7 @@ type GetV1XcloudContainersIdResponse struct {
 		FinishedAt      *string                                                  `json:"finishedAt"`
 		FlavorSlug      *string                                                  `json:"flavorSlug"`
 		HardwareAddress *string                                                  `json:"hardwareAddress"`
+		Hostname        *string                                                  `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                  `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                       `json:"id"`
 		Image           string                                                   `json:"image"`
@@ -54482,6 +54919,7 @@ type GetV1XcloudContainersIdResponse struct {
 		StartedAt       *string                                                  `json:"startedAt"`
 		Status          GetV1XcloudContainersId200JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                       `json:"tenantId"`
+		UpdateError     *string                                                  `json:"updateError,omitempty"`
 		UpdatedAt       string                                                   `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -54551,6 +54989,117 @@ func (r GetV1XcloudContainersIdResponse) ContentType() string {
 	return ""
 }
 
+type PatchV1XcloudContainersIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *struct {
+		Args           []string `json:"args"`
+		Command        []string `json:"command"`
+		CpuCores       int      `json:"cpuCores"`
+		CreatedAt      string   `json:"createdAt"`
+		ElasticIpError *string  `json:"elasticIpError,omitempty"`
+		ElasticIps     *[]struct {
+			Id            openapi_types.UUID `json:"id"`
+			PublicAddress *string            `json:"publicAddress"`
+			Status        string             `json:"status"`
+		} `json:"elasticIps,omitempty"`
+		Env             map[string]string                                          `json:"env"`
+		ExitCode        *int                                                       `json:"exitCode"`
+		FinishedAt      *string                                                    `json:"finishedAt"`
+		FlavorSlug      *string                                                    `json:"flavorSlug"`
+		HardwareAddress *string                                                    `json:"hardwareAddress"`
+		Hostname        *string                                                    `json:"hostname,omitempty"`
+		HourlyPrice     *string                                                    `json:"hourlyPrice"`
+		Id              openapi_types.UUID                                         `json:"id"`
+		Image           string                                                     `json:"image"`
+		ImageDigest     *string                                                    `json:"imageDigest"`
+		LastError       *string                                                    `json:"lastError"`
+		ManagedRegistry *bool                                                      `json:"managedRegistry,omitempty"`
+		MemoryGib       int                                                        `json:"memoryGib"`
+		Name            string                                                     `json:"name"`
+		NetworkAddress  *string                                                    `json:"networkAddress"`
+		NetworkRef      string                                                     `json:"networkRef"`
+		PendingAction   *PatchV1XcloudContainersId202JSONResponseBodyPendingAction `json:"pendingAction"`
+		ProgressPct     *int                                                       `json:"progressPct"`
+		RegionId        openapi_types.UUID                                         `json:"regionId"`
+		RegionSlug      string                                                     `json:"regionSlug"`
+		RegistryId      *openapi_types.UUID                                        `json:"registryId"`
+		RestartCount    int                                                        `json:"restartCount"`
+		RestartPolicy   PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy  `json:"restartPolicy"`
+		SecurityGroups  []string                                                   `json:"securityGroups"`
+		StartedAt       *string                                                    `json:"startedAt"`
+		Status          PatchV1XcloudContainersId202JSONResponseBodyStatus         `json:"status"`
+		TenantId        openapi_types.UUID                                         `json:"tenantId"`
+		UpdateError     *string                                                    `json:"updateError,omitempty"`
+		UpdatedAt       string                                                     `json:"updatedAt"`
+		Volumes         *[]struct {
+			Name     *string            `json:"name"`
+			Path     string             `json:"path"`
+			ReadOnly bool               `json:"readOnly"`
+			SizeGib  *int               `json:"sizeGib"`
+			VolumeId openapi_types.UUID `json:"volumeId"`
+		} `json:"volumes,omitempty"`
+		WritableGib int    `json:"writableGib"`
+		XcloudName  string `json:"xcloudName"`
+	}
+	JSON404 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+	JSON409 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+	JSON412 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+	JSON413 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchV1XcloudContainersIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchV1XcloudContainersIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchV1XcloudContainersIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PostV1XcloudContainersIdElasticIpsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -54570,6 +55119,7 @@ type PostV1XcloudContainersIdElasticIpsResponse struct {
 		FinishedAt      *string                                                             `json:"finishedAt"`
 		FlavorSlug      *string                                                             `json:"flavorSlug"`
 		HardwareAddress *string                                                             `json:"hardwareAddress"`
+		Hostname        *string                                                             `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                             `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                                  `json:"id"`
 		Image           string                                                              `json:"image"`
@@ -54591,6 +55141,7 @@ type PostV1XcloudContainersIdElasticIpsResponse struct {
 		StartedAt       *string                                                             `json:"startedAt"`
 		Status          PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                                  `json:"tenantId"`
+		UpdateError     *string                                                             `json:"updateError,omitempty"`
 		UpdatedAt       string                                                              `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -54679,6 +55230,7 @@ type DeleteV1XcloudContainersIdElasticIpsElasticIpIdResponse struct {
 		FinishedAt      *string                                                                          `json:"finishedAt"`
 		FlavorSlug      *string                                                                          `json:"flavorSlug"`
 		HardwareAddress *string                                                                          `json:"hardwareAddress"`
+		Hostname        *string                                                                          `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                                          `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                                               `json:"id"`
 		Image           string                                                                           `json:"image"`
@@ -54700,6 +55252,7 @@ type DeleteV1XcloudContainersIdElasticIpsElasticIpIdResponse struct {
 		StartedAt       *string                                                                          `json:"startedAt"`
 		Status          DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                                               `json:"tenantId"`
+		UpdateError     *string                                                                          `json:"updateError,omitempty"`
 		UpdatedAt       string                                                                           `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -55105,6 +55658,79 @@ func (r GetV1XcloudContainersIdMetricsResponse) ContentType() string {
 	return ""
 }
 
+type GetV1XcloudContainersIdMetricsHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		MemoryTotalBytes float32                                                       `json:"memoryTotalBytes"`
+		Range            GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange `json:"range"`
+		SampledAt        string                                                        `json:"sampledAt"`
+		Samples          []struct {
+			CpuPct          *float32 `json:"cpuPct"`
+			MemoryUsedBytes *float32 `json:"memoryUsedBytes"`
+			ProcessCount    *float32 `json:"processCount"`
+			T               string   `json:"t"`
+		} `json:"samples"`
+		Vcpus float32 `json:"vcpus"`
+	}
+	JSON404 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+	JSON409 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+	JSON412 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+	JSON413 *struct {
+		Code     *string `json:"code,omitempty"`
+		Detail   *string `json:"detail,omitempty"`
+		Instance *string `json:"instance,omitempty"`
+		Status   int     `json:"status"`
+		Title    string  `json:"title"`
+		Type     *string `json:"type,omitempty"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetV1XcloudContainersIdMetricsHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetV1XcloudContainersIdMetricsHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetV1XcloudContainersIdMetricsHistoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PostV1XcloudContainersIdRestartResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -55124,6 +55750,7 @@ type PostV1XcloudContainersIdRestartResponse struct {
 		FinishedAt      *string                                                          `json:"finishedAt"`
 		FlavorSlug      *string                                                          `json:"flavorSlug"`
 		HardwareAddress *string                                                          `json:"hardwareAddress"`
+		Hostname        *string                                                          `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                          `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                               `json:"id"`
 		Image           string                                                           `json:"image"`
@@ -55145,6 +55772,7 @@ type PostV1XcloudContainersIdRestartResponse struct {
 		StartedAt       *string                                                          `json:"startedAt"`
 		Status          PostV1XcloudContainersIdRestart202JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                               `json:"tenantId"`
+		UpdateError     *string                                                          `json:"updateError,omitempty"`
 		UpdatedAt       string                                                           `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -55233,6 +55861,7 @@ type PostV1XcloudContainersIdStartResponse struct {
 		FinishedAt      *string                                                        `json:"finishedAt"`
 		FlavorSlug      *string                                                        `json:"flavorSlug"`
 		HardwareAddress *string                                                        `json:"hardwareAddress"`
+		Hostname        *string                                                        `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                        `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                             `json:"id"`
 		Image           string                                                         `json:"image"`
@@ -55254,6 +55883,7 @@ type PostV1XcloudContainersIdStartResponse struct {
 		StartedAt       *string                                                        `json:"startedAt"`
 		Status          PostV1XcloudContainersIdStart202JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                             `json:"tenantId"`
+		UpdateError     *string                                                        `json:"updateError,omitempty"`
 		UpdatedAt       string                                                         `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -55342,6 +55972,7 @@ type PostV1XcloudContainersIdStopResponse struct {
 		FinishedAt      *string                                                       `json:"finishedAt"`
 		FlavorSlug      *string                                                       `json:"flavorSlug"`
 		HardwareAddress *string                                                       `json:"hardwareAddress"`
+		Hostname        *string                                                       `json:"hostname,omitempty"`
 		HourlyPrice     *string                                                       `json:"hourlyPrice"`
 		Id              openapi_types.UUID                                            `json:"id"`
 		Image           string                                                        `json:"image"`
@@ -55363,6 +55994,7 @@ type PostV1XcloudContainersIdStopResponse struct {
 		StartedAt       *string                                                       `json:"startedAt"`
 		Status          PostV1XcloudContainersIdStop202JSONResponseBodyStatus         `json:"status"`
 		TenantId        openapi_types.UUID                                            `json:"tenantId"`
+		UpdateError     *string                                                       `json:"updateError,omitempty"`
 		UpdatedAt       string                                                        `json:"updatedAt"`
 		Volumes         *[]struct {
 			Name     *string            `json:"name"`
@@ -62714,6 +63346,23 @@ func (c *ClientWithResponses) GetV1XcloudContainersIdWithResponse(ctx context.Co
 	return ParseGetV1XcloudContainersIdResponse(rsp)
 }
 
+// PatchV1XcloudContainersIdWithBodyWithResponse request with arbitrary body returning *PatchV1XcloudContainersIdResponse
+func (c *ClientWithResponses) PatchV1XcloudContainersIdWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchV1XcloudContainersIdResponse, error) {
+	rsp, err := c.PatchV1XcloudContainersIdWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchV1XcloudContainersIdResponse(rsp)
+}
+
+func (c *ClientWithResponses) PatchV1XcloudContainersIdWithResponse(ctx context.Context, id openapi_types.UUID, body PatchV1XcloudContainersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchV1XcloudContainersIdResponse, error) {
+	rsp, err := c.PatchV1XcloudContainersId(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchV1XcloudContainersIdResponse(rsp)
+}
+
 // PostV1XcloudContainersIdElasticIpsWithBodyWithResponse request with arbitrary body returning *PostV1XcloudContainersIdElasticIpsResponse
 func (c *ClientWithResponses) PostV1XcloudContainersIdElasticIpsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostV1XcloudContainersIdElasticIpsResponse, error) {
 	rsp, err := c.PostV1XcloudContainersIdElasticIpsWithBody(ctx, id, contentType, body, reqEditors...)
@@ -62783,6 +63432,15 @@ func (c *ClientWithResponses) GetV1XcloudContainersIdMetricsWithResponse(ctx con
 		return nil, err
 	}
 	return ParseGetV1XcloudContainersIdMetricsResponse(rsp)
+}
+
+// GetV1XcloudContainersIdMetricsHistoryWithResponse request returning *GetV1XcloudContainersIdMetricsHistoryResponse
+func (c *ClientWithResponses) GetV1XcloudContainersIdMetricsHistoryWithResponse(ctx context.Context, id openapi_types.UUID, params *GetV1XcloudContainersIdMetricsHistoryParams, reqEditors ...RequestEditorFn) (*GetV1XcloudContainersIdMetricsHistoryResponse, error) {
+	rsp, err := c.GetV1XcloudContainersIdMetricsHistory(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetV1XcloudContainersIdMetricsHistoryResponse(rsp)
 }
 
 // PostV1XcloudContainersIdRestartWithResponse request returning *PostV1XcloudContainersIdRestartResponse
@@ -78114,6 +78772,7 @@ func ParseGetV1XcloudContainersResponse(rsp *http.Response) (*GetV1XcloudContain
 				FinishedAt      *string                                                    `json:"finishedAt"`
 				FlavorSlug      *string                                                    `json:"flavorSlug"`
 				HardwareAddress *string                                                    `json:"hardwareAddress"`
+				Hostname        *string                                                    `json:"hostname,omitempty"`
 				HourlyPrice     *string                                                    `json:"hourlyPrice"`
 				Id              openapi_types.UUID                                         `json:"id"`
 				Image           string                                                     `json:"image"`
@@ -78135,6 +78794,7 @@ func ParseGetV1XcloudContainersResponse(rsp *http.Response) (*GetV1XcloudContain
 				StartedAt       *string                                                    `json:"startedAt"`
 				Status          GetV1XcloudContainers200JSONResponseBodyDataStatus         `json:"status"`
 				TenantId        openapi_types.UUID                                         `json:"tenantId"`
+				UpdateError     *string                                                    `json:"updateError,omitempty"`
 				UpdatedAt       string                                                     `json:"updatedAt"`
 				Volumes         *[]struct {
 					Name     *string            `json:"name"`
@@ -78188,6 +78848,7 @@ func ParsePostV1XcloudContainersResponse(rsp *http.Response) (*PostV1XcloudConta
 			FinishedAt      *string                                                 `json:"finishedAt"`
 			FlavorSlug      *string                                                 `json:"flavorSlug"`
 			HardwareAddress *string                                                 `json:"hardwareAddress"`
+			Hostname        *string                                                 `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                 `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                      `json:"id"`
 			Image           string                                                  `json:"image"`
@@ -78209,6 +78870,7 @@ func ParsePostV1XcloudContainersResponse(rsp *http.Response) (*PostV1XcloudConta
 			StartedAt       *string                                                 `json:"startedAt"`
 			Status          PostV1XcloudContainers201JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                      `json:"tenantId"`
+			UpdateError     *string                                                 `json:"updateError,omitempty"`
 			UpdatedAt       string                                                  `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -78574,6 +79236,7 @@ func ParseDeleteV1XcloudContainersIdResponse(rsp *http.Response) (*DeleteV1Xclou
 			FinishedAt      *string                                                     `json:"finishedAt"`
 			FlavorSlug      *string                                                     `json:"flavorSlug"`
 			HardwareAddress *string                                                     `json:"hardwareAddress"`
+			Hostname        *string                                                     `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                     `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                          `json:"id"`
 			Image           string                                                      `json:"image"`
@@ -78595,6 +79258,7 @@ func ParseDeleteV1XcloudContainersIdResponse(rsp *http.Response) (*DeleteV1Xclou
 			StartedAt       *string                                                     `json:"startedAt"`
 			Status          DeleteV1XcloudContainersId202JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                          `json:"tenantId"`
+			UpdateError     *string                                                     `json:"updateError,omitempty"`
 			UpdatedAt       string                                                      `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -78703,6 +79367,7 @@ func ParseGetV1XcloudContainersIdResponse(rsp *http.Response) (*GetV1XcloudConta
 			FinishedAt      *string                                                  `json:"finishedAt"`
 			FlavorSlug      *string                                                  `json:"flavorSlug"`
 			HardwareAddress *string                                                  `json:"hardwareAddress"`
+			Hostname        *string                                                  `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                  `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                       `json:"id"`
 			Image           string                                                   `json:"image"`
@@ -78724,6 +79389,7 @@ func ParseGetV1XcloudContainersIdResponse(rsp *http.Response) (*GetV1XcloudConta
 			StartedAt       *string                                                  `json:"startedAt"`
 			Status          GetV1XcloudContainersId200JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                       `json:"tenantId"`
+			UpdateError     *string                                                  `json:"updateError,omitempty"`
 			UpdatedAt       string                                                   `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -78739,6 +79405,137 @@ func ParseGetV1XcloudContainersIdResponse(rsp *http.Response) (*GetV1XcloudConta
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchV1XcloudContainersIdResponse parses an HTTP response from a PatchV1XcloudContainersIdWithResponse call
+func ParsePatchV1XcloudContainersIdResponse(rsp *http.Response) (*PatchV1XcloudContainersIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchV1XcloudContainersIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest struct {
+			Args           []string `json:"args"`
+			Command        []string `json:"command"`
+			CpuCores       int      `json:"cpuCores"`
+			CreatedAt      string   `json:"createdAt"`
+			ElasticIpError *string  `json:"elasticIpError,omitempty"`
+			ElasticIps     *[]struct {
+				Id            openapi_types.UUID `json:"id"`
+				PublicAddress *string            `json:"publicAddress"`
+				Status        string             `json:"status"`
+			} `json:"elasticIps,omitempty"`
+			Env             map[string]string                                          `json:"env"`
+			ExitCode        *int                                                       `json:"exitCode"`
+			FinishedAt      *string                                                    `json:"finishedAt"`
+			FlavorSlug      *string                                                    `json:"flavorSlug"`
+			HardwareAddress *string                                                    `json:"hardwareAddress"`
+			Hostname        *string                                                    `json:"hostname,omitempty"`
+			HourlyPrice     *string                                                    `json:"hourlyPrice"`
+			Id              openapi_types.UUID                                         `json:"id"`
+			Image           string                                                     `json:"image"`
+			ImageDigest     *string                                                    `json:"imageDigest"`
+			LastError       *string                                                    `json:"lastError"`
+			ManagedRegistry *bool                                                      `json:"managedRegistry,omitempty"`
+			MemoryGib       int                                                        `json:"memoryGib"`
+			Name            string                                                     `json:"name"`
+			NetworkAddress  *string                                                    `json:"networkAddress"`
+			NetworkRef      string                                                     `json:"networkRef"`
+			PendingAction   *PatchV1XcloudContainersId202JSONResponseBodyPendingAction `json:"pendingAction"`
+			ProgressPct     *int                                                       `json:"progressPct"`
+			RegionId        openapi_types.UUID                                         `json:"regionId"`
+			RegionSlug      string                                                     `json:"regionSlug"`
+			RegistryId      *openapi_types.UUID                                        `json:"registryId"`
+			RestartCount    int                                                        `json:"restartCount"`
+			RestartPolicy   PatchV1XcloudContainersId202JSONResponseBodyRestartPolicy  `json:"restartPolicy"`
+			SecurityGroups  []string                                                   `json:"securityGroups"`
+			StartedAt       *string                                                    `json:"startedAt"`
+			Status          PatchV1XcloudContainersId202JSONResponseBodyStatus         `json:"status"`
+			TenantId        openapi_types.UUID                                         `json:"tenantId"`
+			UpdateError     *string                                                    `json:"updateError,omitempty"`
+			UpdatedAt       string                                                     `json:"updatedAt"`
+			Volumes         *[]struct {
+				Name     *string            `json:"name"`
+				Path     string             `json:"path"`
+				ReadOnly bool               `json:"readOnly"`
+				SizeGib  *int               `json:"sizeGib"`
+				VolumeId openapi_types.UUID `json:"volumeId"`
+			} `json:"volumes,omitempty"`
+			WritableGib int    `json:"writableGib"`
+			XcloudName  string `json:"xcloudName"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest struct {
@@ -78832,6 +79629,7 @@ func ParsePostV1XcloudContainersIdElasticIpsResponse(rsp *http.Response) (*PostV
 			FinishedAt      *string                                                             `json:"finishedAt"`
 			FlavorSlug      *string                                                             `json:"flavorSlug"`
 			HardwareAddress *string                                                             `json:"hardwareAddress"`
+			Hostname        *string                                                             `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                             `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                                  `json:"id"`
 			Image           string                                                              `json:"image"`
@@ -78853,6 +79651,7 @@ func ParsePostV1XcloudContainersIdElasticIpsResponse(rsp *http.Response) (*PostV
 			StartedAt       *string                                                             `json:"startedAt"`
 			Status          PostV1XcloudContainersIdElasticIps201JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                                  `json:"tenantId"`
+			UpdateError     *string                                                             `json:"updateError,omitempty"`
 			UpdatedAt       string                                                              `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -78961,6 +79760,7 @@ func ParseDeleteV1XcloudContainersIdElasticIpsElasticIpIdResponse(rsp *http.Resp
 			FinishedAt      *string                                                                          `json:"finishedAt"`
 			FlavorSlug      *string                                                                          `json:"flavorSlug"`
 			HardwareAddress *string                                                                          `json:"hardwareAddress"`
+			Hostname        *string                                                                          `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                                          `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                                               `json:"id"`
 			Image           string                                                                           `json:"image"`
@@ -78982,6 +79782,7 @@ func ParseDeleteV1XcloudContainersIdElasticIpsElasticIpIdResponse(rsp *http.Resp
 			StartedAt       *string                                                                          `json:"startedAt"`
 			Status          DeleteV1XcloudContainersIdElasticIpsElasticIpId200JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                                               `json:"tenantId"`
+			UpdateError     *string                                                                          `json:"updateError,omitempty"`
 			UpdatedAt       string                                                                           `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -79495,6 +80296,99 @@ func ParseGetV1XcloudContainersIdMetricsResponse(rsp *http.Response) (*GetV1Xclo
 	return response, nil
 }
 
+// ParseGetV1XcloudContainersIdMetricsHistoryResponse parses an HTTP response from a GetV1XcloudContainersIdMetricsHistoryWithResponse call
+func ParseGetV1XcloudContainersIdMetricsHistoryResponse(rsp *http.Response) (*GetV1XcloudContainersIdMetricsHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetV1XcloudContainersIdMetricsHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			MemoryTotalBytes float32                                                       `json:"memoryTotalBytes"`
+			Range            GetV1XcloudContainersIdMetricsHistory200JSONResponseBodyRange `json:"range"`
+			SampledAt        string                                                        `json:"sampledAt"`
+			Samples          []struct {
+				CpuPct          *float32 `json:"cpuPct"`
+				MemoryUsedBytes *float32 `json:"memoryUsedBytes"`
+				ProcessCount    *float32 `json:"processCount"`
+				T               string   `json:"t"`
+			} `json:"samples"`
+			Vcpus float32 `json:"vcpus"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest struct {
+			Code     *string `json:"code,omitempty"`
+			Detail   *string `json:"detail,omitempty"`
+			Instance *string `json:"instance,omitempty"`
+			Status   int     `json:"status"`
+			Title    string  `json:"title"`
+			Type     *string `json:"type,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePostV1XcloudContainersIdRestartResponse parses an HTTP response from a PostV1XcloudContainersIdRestartWithResponse call
 func ParsePostV1XcloudContainersIdRestartResponse(rsp *http.Response) (*PostV1XcloudContainersIdRestartResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -79526,6 +80420,7 @@ func ParsePostV1XcloudContainersIdRestartResponse(rsp *http.Response) (*PostV1Xc
 			FinishedAt      *string                                                          `json:"finishedAt"`
 			FlavorSlug      *string                                                          `json:"flavorSlug"`
 			HardwareAddress *string                                                          `json:"hardwareAddress"`
+			Hostname        *string                                                          `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                          `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                               `json:"id"`
 			Image           string                                                           `json:"image"`
@@ -79547,6 +80442,7 @@ func ParsePostV1XcloudContainersIdRestartResponse(rsp *http.Response) (*PostV1Xc
 			StartedAt       *string                                                          `json:"startedAt"`
 			Status          PostV1XcloudContainersIdRestart202JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                               `json:"tenantId"`
+			UpdateError     *string                                                          `json:"updateError,omitempty"`
 			UpdatedAt       string                                                           `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -79655,6 +80551,7 @@ func ParsePostV1XcloudContainersIdStartResponse(rsp *http.Response) (*PostV1Xclo
 			FinishedAt      *string                                                        `json:"finishedAt"`
 			FlavorSlug      *string                                                        `json:"flavorSlug"`
 			HardwareAddress *string                                                        `json:"hardwareAddress"`
+			Hostname        *string                                                        `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                        `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                             `json:"id"`
 			Image           string                                                         `json:"image"`
@@ -79676,6 +80573,7 @@ func ParsePostV1XcloudContainersIdStartResponse(rsp *http.Response) (*PostV1Xclo
 			StartedAt       *string                                                        `json:"startedAt"`
 			Status          PostV1XcloudContainersIdStart202JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                             `json:"tenantId"`
+			UpdateError     *string                                                        `json:"updateError,omitempty"`
 			UpdatedAt       string                                                         `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`
@@ -79784,6 +80682,7 @@ func ParsePostV1XcloudContainersIdStopResponse(rsp *http.Response) (*PostV1Xclou
 			FinishedAt      *string                                                       `json:"finishedAt"`
 			FlavorSlug      *string                                                       `json:"flavorSlug"`
 			HardwareAddress *string                                                       `json:"hardwareAddress"`
+			Hostname        *string                                                       `json:"hostname,omitempty"`
 			HourlyPrice     *string                                                       `json:"hourlyPrice"`
 			Id              openapi_types.UUID                                            `json:"id"`
 			Image           string                                                        `json:"image"`
@@ -79805,6 +80704,7 @@ func ParsePostV1XcloudContainersIdStopResponse(rsp *http.Response) (*PostV1Xclou
 			StartedAt       *string                                                       `json:"startedAt"`
 			Status          PostV1XcloudContainersIdStop202JSONResponseBodyStatus         `json:"status"`
 			TenantId        openapi_types.UUID                                            `json:"tenantId"`
+			UpdateError     *string                                                       `json:"updateError,omitempty"`
 			UpdatedAt       string                                                        `json:"updatedAt"`
 			Volumes         *[]struct {
 				Name     *string            `json:"name"`

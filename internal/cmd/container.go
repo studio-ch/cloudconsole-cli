@@ -63,8 +63,9 @@ func newContainerCommand(s *State) *cobra.Command {
 		Short:   "Manage Xcloud containers",
 		Long: "Containers are Linux workloads that each run in their own micro-VM, on the\n" +
 			"same networks and security groups as your instances.\n\n" +
-			"The image and the size of a container are fixed once it is created; to change\n" +
-			"either, create a new container. Containers are offered per region — see\n" +
+			"The image and the storage size of a container are fixed once it is created; to\n" +
+			"change either, create a new container. Everything else can be changed with\n" +
+			"`cloudconsole container update`. Containers are offered per region — see\n" +
 			"`cloudconsole container catalog`.",
 	}
 	c.AddCommand(
@@ -86,6 +87,7 @@ func newContainerCommand(s *State) *cobra.Command {
 			RunE:  simpleGet(s, containersPath+"/catalog", nil, containerCatalogColumns),
 		},
 		newContainerCreateCommand(s),
+		newContainerUpdateCommand(s),
 		newContainerDeleteCommand(s),
 		newContainerLogsCommand(s),
 		newContainerFileCommand(s),
@@ -205,31 +207,16 @@ func newContainerCreateCommand(s *State) *cobra.Command {
 				body["command"] = args
 			}
 			if len(env) > 0 {
-				vars := map[string]string{}
-				for _, kv := range env {
-					key, value, ok := strings.Cut(kv, "=")
-					if !ok || key == "" {
-						return &usageError{fmt.Errorf("--env %q is not KEY=value", kv)}
-					}
-					vars[key] = value
+				vars, err := parseEnvFlags(env)
+				if err != nil {
+					return err
 				}
 				body["env"] = vars
 			}
 			if len(volumes) > 0 {
-				mounts := make([]map[string]any, 0, len(volumes))
-				for _, v := range volumes {
-					parts := strings.Split(v, ":")
-					if len(parts) < 2 || len(parts) > 3 || parts[0] == "" || !strings.HasPrefix(parts[1], "/") {
-						return &usageError{fmt.Errorf("--volume %q is not <volume-id>:<absolute path>[:ro]", v)}
-					}
-					mount := map[string]any{"volumeId": parts[0], "path": parts[1]}
-					if len(parts) == 3 {
-						if parts[2] != "ro" {
-							return &usageError{fmt.Errorf("--volume %q: the only option is ro", v)}
-						}
-						mount["readOnly"] = true
-					}
-					mounts = append(mounts, mount)
+				mounts, err := parseVolumeFlags(volumes)
+				if err != nil {
+					return err
 				}
 				body["volumes"] = mounts
 			}
@@ -287,6 +274,201 @@ func newContainerCreateCommand(s *State) *cobra.Command {
 	for _, r := range []string{"name", "region", "image", "network"} {
 		_ = c.MarkFlagRequired(r)
 	}
+	flags.register(c)
+	return c
+}
+
+// parseEnvFlags turns repeated KEY=value flags into a map. A value may
+// itself contain '='.
+func parseEnvFlags(env []string) (map[string]string, error) {
+	vars := map[string]string{}
+	for _, kv := range env {
+		key, value, ok := strings.Cut(kv, "=")
+		if !ok || key == "" {
+			return nil, &usageError{fmt.Errorf("--env %q is not KEY=value", kv)}
+		}
+		vars[key] = value
+	}
+	return vars, nil
+}
+
+// parseVolumeFlags turns repeated <volume-id>:<path>[:ro] flags into mounts.
+func parseVolumeFlags(volumes []string) ([]map[string]any, error) {
+	mounts := make([]map[string]any, 0, len(volumes))
+	for _, v := range volumes {
+		parts := strings.Split(v, ":")
+		if len(parts) < 2 || len(parts) > 3 || parts[0] == "" || !strings.HasPrefix(parts[1], "/") {
+			return nil, &usageError{fmt.Errorf("--volume %q is not <volume-id>:<absolute path>[:ro]", v)}
+		}
+		mount := map[string]any{"volumeId": parts[0], "path": parts[1]}
+		if len(parts) == 3 {
+			if parts[2] != "ro" {
+				return nil, &usageError{fmt.Errorf("--volume %q: the only option is ro", v)}
+			}
+			mount["readOnly"] = true
+		}
+		mounts = append(mounts, mount)
+	}
+	return mounts, nil
+}
+
+func newContainerUpdateCommand(s *State) *cobra.Command {
+	var (
+		flavor, network, hostname, restart                   string
+		cpu, memory                                          int
+		securityGroups, env, volumes, command, cmdArgs       []string
+		noSecurityGroups, noEnv, noVolumes, noCommand, noArg bool
+		flags                                                waitFlags
+	)
+	c := &cobra.Command{
+		Use:   "update <id>",
+		Short: "Change a container",
+		Long: "Change settings of an existing container. Only what you pass is changed.\n\n" +
+			"A running container is restarted for every change except --security-group and\n" +
+			"--restart. --env, --volume and --security-group replace the whole list; use\n" +
+			"--no-env, --no-volumes and --no-security-groups to empty one. Moving to another\n" +
+			"--network gives the container a new private address.\n\n" +
+			"The image and the storage size cannot be changed.",
+		Example: "  cloudconsole container update <id> --cpu 4 --memory 8 --wait\n" +
+			"  cloudconsole container update <id> --env LEVEL=debug --env REGION=ch\n" +
+			"  cloudconsole container update <id> --volume <volume-id>:/data --wait\n" +
+			"  cloudconsole container update <id> --security-group web --security-group ssh",
+		Args: cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			client, err := s.Client()
+			if err != nil {
+				return err
+			}
+			w, err := s.Writer()
+			if err != nil {
+				return err
+			}
+			body := map[string]any{}
+			switch {
+			case flavor != "" && (cpu > 0 || memory > 0):
+				return &usageError{errors.New("pass --flavor, or --cpu and --memory, not both")}
+			case flavor != "":
+				body["flavor"] = flavor
+			case cpu > 0 && memory > 0:
+				body["cpuCores"], body["memoryGib"] = cpu, memory
+			case cpu > 0 || memory > 0:
+				return &usageError{errors.New("pass --cpu and --memory together")}
+			}
+			if network != "" {
+				body["network"] = network
+			}
+			if hostname != "" {
+				body["hostname"] = hostname
+			}
+			if restart != "" {
+				body["restartPolicy"] = strings.ReplaceAll(restart, "-", "_")
+			}
+			for _, pair := range []struct {
+				name  string
+				set   bool
+				clear bool
+			}{
+				{"security-group", len(securityGroups) > 0, noSecurityGroups},
+				{"env", len(env) > 0, noEnv},
+				{"volume", len(volumes) > 0, noVolumes},
+				{"command", len(command) > 0, noCommand},
+				{"arg", len(cmdArgs) > 0, noArg},
+			} {
+				if pair.set && pair.clear {
+					return &usageError{fmt.Errorf("--%s cannot be combined with the flag that empties it", pair.name)}
+				}
+			}
+			switch {
+			case noSecurityGroups:
+				body["securityGroups"] = []string{}
+			case len(securityGroups) > 0:
+				body["securityGroups"] = securityGroups
+			}
+			switch {
+			case noEnv:
+				body["env"] = map[string]string{}
+			case len(env) > 0:
+				vars, err := parseEnvFlags(env)
+				if err != nil {
+					return err
+				}
+				body["env"] = vars
+			}
+			switch {
+			case noVolumes:
+				body["volumes"] = []map[string]any{}
+			case len(volumes) > 0:
+				mounts, err := parseVolumeFlags(volumes)
+				if err != nil {
+					return err
+				}
+				body["volumes"] = mounts
+			}
+			switch {
+			case noCommand:
+				body["command"] = []string{}
+			case len(command) > 0:
+				body["command"] = command
+			}
+			switch {
+			case noArg:
+				body["args"] = []string{}
+			case len(cmdArgs) > 0:
+				body["args"] = cmdArgs
+			}
+			if len(body) == 0 {
+				return &usageError{errors.New("nothing to change: pass at least one flag")}
+			}
+			payload, err := json.Marshal(body)
+			if err != nil {
+				return err
+			}
+			resp, err := client.Do(cmd.Context(), api.RequestOptions{
+				Method: http.MethodPatch, Path: containersPath + "/" + args[0], Body: payload,
+			})
+			if err != nil {
+				return err
+			}
+			if flags.enabled {
+				// `restarting` and the restart itself are not settled; a stopped
+				// container stays stopped and is settled as it is.
+				if err := awaitContainer(cmd, s, args[0], wait.ContainerUpdated(), flags, "applying"); err != nil {
+					return err
+				}
+				// A change the platform refused leaves the container as it was
+				// and says why; that is a failure of this command.
+				after, err := client.Do(cmd.Context(), api.RequestOptions{Method: http.MethodGet, Path: containersPath + "/" + args[0]})
+				if err != nil {
+					return err
+				}
+				var state struct {
+					UpdateError *string `json:"updateError"`
+				}
+				if json.Unmarshal(after.Body, &state) == nil && state.UpdateError != nil && *state.UpdateError != "" {
+					return fmt.Errorf("the change was not applied: %s", *state.UpdateError)
+				}
+				return w.Render(after.Body, containerColumns(time.Now()))
+			}
+			return w.Render(resp.Body, containerColumns(time.Now()))
+		},
+	}
+	f := c.Flags()
+	f.StringVar(&flavor, "flavor", "", "preset size; its vCPU and memory are applied, its storage is not")
+	f.IntVar(&cpu, "cpu", 0, "vCPUs (with --memory)")
+	f.IntVar(&memory, "memory", 0, "memory in GiB (with --cpu)")
+	f.StringVar(&network, "network", "", "move to this Xcloud network")
+	f.StringVar(&hostname, "hostname", "", "hostname inside the container")
+	f.StringVar(&restart, "restart", "", "if the process exits: always, on-failure or never")
+	f.StringSliceVar(&securityGroups, "security-group", nil, "security group name (repeatable; replaces the list)")
+	f.BoolVar(&noSecurityGroups, "no-security-groups", false, "remove all security groups")
+	f.StringArrayVar(&env, "env", nil, "environment variable KEY=value (repeatable; replaces all variables)")
+	f.BoolVar(&noEnv, "no-env", false, "remove all environment variables")
+	f.StringArrayVar(&volumes, "volume", nil, "mount <volume-id>:<path>[:ro] (repeatable; replaces all mounts)")
+	f.BoolVar(&noVolumes, "no-volumes", false, "detach all volumes")
+	f.StringArrayVar(&command, "command", nil, "one argument of the command (repeatable; replaces the command)")
+	f.BoolVar(&noCommand, "no-command", false, "use the image's own command again")
+	f.StringArrayVar(&cmdArgs, "arg", nil, "one argument passed to the command (repeatable; replaces the arguments)")
+	f.BoolVar(&noArg, "no-args", false, "use the image's default arguments again")
 	flags.register(c)
 	return c
 }

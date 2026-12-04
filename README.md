@@ -256,6 +256,8 @@ cloudconsole container create --name web --region BIT1 \
   --image docker.io/library/nginx:1.27 --flavor ctr.small --network app --wait
 cloudconsole container logs <id> --follow
 cloudconsole container file get <id> /etc/nginx/nginx.conf --output nginx.conf
+cloudconsole container update <id> --cpu 4 --memory 8 --wait
+cloudconsole container update <id> --volume <volume-id>:/data --env LEVEL=debug
 cloudconsole container stop <id> --wait
 cloudconsole container delete <id> --yes
 ```
@@ -263,7 +265,10 @@ cloudconsole container delete <id> --yes
 A custom size takes `--cpu`, `--memory` and `--storage` instead of `--flavor`.
 `--volume <volume-id>:<path>[:ro]` mounts a data volume, `--elastic-ip new`
 binds a public address, and everything after `--` replaces the image's
-command. The image and the size are fixed once the container exists.
+command. `container update` changes size, network, security groups, hostname,
+command, environment, restart policy and volumes; a running container is
+restarted for all of them except security groups and the restart policy. The
+image and the storage size are fixed once the container exists.
 
 ## Not covered
 

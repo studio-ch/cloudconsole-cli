@@ -159,5 +159,10 @@ const (
 // asked, and the caller sees the status and the exit code.
 func ContainerStarted() Predicate { return settledIn(StatusRunning, ContainerExited) }
 
+// ContainerUpdated waits for a change to be applied: the queued action gone
+// and the container back in a state it stays in. A container that was
+// stopped when it was changed is settled as stopped.
+func ContainerUpdated() Predicate { return settledIn(StatusRunning, StatusStopped, ContainerExited) }
+
 // ContainerStopped waits for stop.
 func ContainerStopped() Predicate { return settledIn(StatusStopped, ContainerExited) }

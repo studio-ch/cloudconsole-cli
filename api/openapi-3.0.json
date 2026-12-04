@@ -47403,6 +47403,7 @@
                               "pulling",
                               "starting",
                               "running",
+                              "restarting",
                               "stopping",
                               "stopped",
                               "exited",
@@ -47420,6 +47421,7 @@
                               "stop",
                               "restart",
                               "delete",
+                              "update",
                               null
                             ]
                           },
@@ -47454,6 +47456,10 @@
                           },
                           "networkRef": {
                             "type": "string"
+                          },
+                          "hostname": {
+                            "type": "string",
+                            "default": ""
                           },
                           "securityGroups": {
                             "type": "array",
@@ -47582,6 +47588,11 @@
                             "default": []
                           },
                           "elasticIpError": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                          },
+                          "updateError": {
                             "type": "string",
                             "nullable": true,
                             "default": null
@@ -47848,6 +47859,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -47865,6 +47877,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -47899,6 +47912,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -48027,6 +48044,11 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -48273,6 +48295,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -48290,6 +48313,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -48324,6 +48348,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -48452,6 +48480,550 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "tenantId",
+                    "regionId",
+                    "regionSlug",
+                    "name",
+                    "xcloudName",
+                    "status",
+                    "pendingAction",
+                    "lastError",
+                    "image",
+                    "imageDigest",
+                    "registryId",
+                    "flavorSlug",
+                    "cpuCores",
+                    "memoryGib",
+                    "writableGib",
+                    "networkRef",
+                    "securityGroups",
+                    "command",
+                    "args",
+                    "env",
+                    "restartPolicy",
+                    "networkAddress",
+                    "hardwareAddress",
+                    "exitCode",
+                    "restartCount",
+                    "startedAt",
+                    "finishedAt",
+                    "progressPct",
+                    "hourlyPrice",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Not available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "xcloud-containers"
+        ],
+        "summary": "Change a container",
+        "description": "Changes the size (vCPU and memory), network, security groups, hostname, command, arguments, environment, restart policy or mounted volumes. Fields left out stay as they are. A running container is restarted for everything except security groups and the restart policy; moving to another network gives it a new private address. The image and the writable storage size cannot be changed.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "flavor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 63
+                  },
+                  "cpuCores": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "memoryGib": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64
+                  },
+                  "network": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 63
+                  },
+                  "securityGroups": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 63
+                    },
+                    "maxItems": 16
+                  },
+                  "hostname": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 63,
+                    "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
+                  },
+                  "command": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "maxItems": 64
+                  },
+                  "args": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "maxItems": 64
+                  },
+                  "env": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "restartPolicy": {
+                    "type": "string",
+                    "enum": [
+                      "always",
+                      "on_failure",
+                      "never"
+                    ]
+                  },
+                  "volumes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "volumeId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "path": {
+                          "type": "string",
+                          "minLength": 2,
+                          "maxLength": 255,
+                          "pattern": "^\\/(?!\\/)[A-Za-z0-9._\\-/]*[A-Za-z0-9._\\-]$"
+                        },
+                        "readOnly": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "volumeId",
+                        "path"
+                      ]
+                    },
+                    "maxItems": 16
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "tenantId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "regionId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "regionSlug": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "xcloudName": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "provisioning",
+                        "pulling",
+                        "starting",
+                        "running",
+                        "restarting",
+                        "stopping",
+                        "stopped",
+                        "exited",
+                        "error",
+                        "deleting",
+                        "unknown"
+                      ]
+                    },
+                    "pendingAction": {
+                      "type": "string",
+                      "nullable": true,
+                      "enum": [
+                        "create",
+                        "start",
+                        "stop",
+                        "restart",
+                        "delete",
+                        "update",
+                        null
+                      ]
+                    },
+                    "lastError": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "image": {
+                      "type": "string"
+                    },
+                    "imageDigest": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "registryId": {
+                      "type": "string",
+                      "nullable": true,
+                      "format": "uuid"
+                    },
+                    "flavorSlug": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "cpuCores": {
+                      "type": "integer"
+                    },
+                    "memoryGib": {
+                      "type": "integer"
+                    },
+                    "writableGib": {
+                      "type": "integer"
+                    },
+                    "networkRef": {
+                      "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "securityGroups": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "command": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "args": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "env": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "restartPolicy": {
+                      "type": "string",
+                      "enum": [
+                        "always",
+                        "on_failure",
+                        "never"
+                      ]
+                    },
+                    "networkAddress": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "hardwareAddress": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "exitCode": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "restartCount": {
+                      "type": "integer"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "finishedAt": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "progressPct": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "hourlyPrice": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "managedRegistry": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "volumes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "volumeId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "sizeGib": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "readOnly": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "volumeId",
+                          "name",
+                          "sizeGib",
+                          "path",
+                          "readOnly"
+                        ]
+                      },
+                      "default": []
+                    },
+                    "elasticIps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "publicAddress": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "publicAddress",
+                          "status"
+                        ]
+                      },
+                      "default": []
+                    },
+                    "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -48697,6 +49269,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -48714,6 +49287,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -48748,6 +49322,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -48876,6 +49454,11 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -49122,6 +49705,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -49139,6 +49723,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -49173,6 +49758,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -49301,6 +49890,11 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -49547,6 +50141,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -49564,6 +50159,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -49598,6 +50194,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -49726,6 +50326,11 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -49972,6 +50577,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -49989,6 +50595,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -50023,6 +50630,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -50151,6 +50762,11 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -50442,6 +51058,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -50459,6 +51076,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -50493,6 +51111,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -50621,6 +51243,11 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -50877,6 +51504,7 @@
                         "pulling",
                         "starting",
                         "running",
+                        "restarting",
                         "stopping",
                         "stopped",
                         "exited",
@@ -50894,6 +51522,7 @@
                         "stop",
                         "restart",
                         "delete",
+                        "update",
                         null
                       ]
                     },
@@ -50928,6 +51557,10 @@
                     },
                     "networkRef": {
                       "type": "string"
+                    },
+                    "hostname": {
+                      "type": "string",
+                      "default": ""
                     },
                     "securityGroups": {
                       "type": "array",
@@ -51056,6 +51689,11 @@
                       "default": []
                     },
                     "elasticIpError": {
+                      "type": "string",
+                      "nullable": true,
+                      "default": null
+                    },
+                    "updateError": {
                       "type": "string",
                       "nullable": true,
                       "default": null
@@ -51494,6 +52132,249 @@
                   },
                   "required": [
                     "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Not available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/xcloud/containers/{id}/metrics/history": {
+      "get": {
+        "tags": [
+          "xcloud-containers"
+        ],
+        "summary": "CPU, memory and process count over time",
+        "description": "Averages over equal slices of the range, from samples taken about once a minute while the container runs. A slice without a sample, between two that have one, carries nulls.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1h",
+                "6h",
+                "24h",
+                "7d"
+              ],
+              "default": "1h"
+            },
+            "required": false,
+            "name": "range",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "History",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "range": {
+                      "type": "string",
+                      "enum": [
+                        "1h",
+                        "6h",
+                        "24h",
+                        "7d"
+                      ]
+                    },
+                    "sampledAt": {
+                      "type": "string"
+                    },
+                    "vcpus": {
+                      "type": "number"
+                    },
+                    "memoryTotalBytes": {
+                      "type": "number"
+                    },
+                    "samples": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t": {
+                            "type": "string"
+                          },
+                          "cpuPct": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "memoryUsedBytes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "processCount": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "cpuPct",
+                          "memoryUsedBytes",
+                          "processCount"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "range",
+                    "sampledAt",
+                    "vcpus",
+                    "memoryTotalBytes",
+                    "samples"
                   ]
                 }
               }

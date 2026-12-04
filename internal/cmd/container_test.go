@@ -105,6 +105,69 @@ func TestContainerCreateRefusesAnAmbiguousSize(t *testing.T) {
 	}
 }
 
+func TestContainerUpdateSendsOnlyWhatWasAsked(t *testing.T) {
+	id := "33333333-3333-4333-8333-333333333333"
+	h := newHarness(t, map[string]route{
+		"PATCH /v1/xcloud/containers/" + id: {202, containerJSON},
+	})
+	_, stderr, code := h.run(t, "container", "update", id,
+		"--cpu", "4", "--memory", "8", "--hostname", "api", "--restart", "on-failure",
+		"--env", "URL=postgres://a=b", "--no-security-groups",
+		"--volume", "22222222-2222-4222-8222-222222222222:/data:ro")
+	if code != exitcode.OK {
+		t.Fatalf("exit = %d: %s", code, stderr)
+	}
+	req := h.seen("PATCH", "/v1/xcloud/containers/"+id)
+	if req == nil {
+		t.Fatal("no update request was sent")
+	}
+	var body map[string]any
+	if err := json.Unmarshal([]byte(req.Body), &body); err != nil {
+		t.Fatal(err)
+	}
+	if body["cpuCores"] != float64(4) || body["memoryGib"] != float64(8) || body["hostname"] != "api" ||
+		body["restartPolicy"] != "on_failure" {
+		t.Errorf("unexpected body: %s", req.Body)
+	}
+	if groups, ok := body["securityGroups"].([]any); !ok || len(groups) != 0 {
+		t.Errorf("--no-security-groups must send an empty list, got %v", body["securityGroups"])
+	}
+	if body["env"].(map[string]any)["URL"] != "postgres://a=b" {
+		t.Errorf("env = %v; a value may contain '='", body["env"])
+	}
+	if mount := body["volumes"].([]any)[0].(map[string]any); mount["path"] != "/data" || mount["readOnly"] != true {
+		t.Errorf("mount = %v", mount)
+	}
+	// Nothing that was not asked for: the API leaves absent fields alone.
+	for _, key := range []string{"network", "command", "args", "flavor", "image"} {
+		if _, sent := body[key]; sent {
+			t.Errorf("%s was sent without being asked for: %s", key, req.Body)
+		}
+	}
+}
+
+func TestContainerUpdateRefusesNothingAndContradictions(t *testing.T) {
+	id := "33333333-3333-4333-8333-333333333333"
+	for name, args := range map[string][]string{
+		"nothing":          {},
+		"half a size":      {"--cpu", "2"},
+		"flavor and size":  {"--flavor", "ctr.small", "--cpu", "2", "--memory", "2"},
+		"set and empty":    {"--env", "A=1", "--no-env"},
+		"malformed volume": {"--volume", "not-a-mount"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			h := newHarness(t, map[string]route{})
+			_, _, code := h.run(t, append([]string{"container", "update", id}, args...)...)
+			if code != exitcode.Usage {
+				t.Errorf("exit = %d, want a usage error", code)
+			}
+			if h.seen("PATCH", "/v1/xcloud/containers/"+id) != nil {
+				t.Error("a request was sent for an invalid command")
+			}
+		})
+	}
+}
+
 func TestContainerLifecycleAndDelete(t *testing.T) {
 	h := newHarness(t, map[string]route{
 		"POST /v1/xcloud/containers/c-1/start":   {202, containerJSON},
